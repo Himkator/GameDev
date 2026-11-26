@@ -145,4 +145,10 @@ public class SaveManager : MonoBehaviour
         if (Data != null)
             Save();
     }
+
+    public void SetSfxVolume(float value)
+    {
+        Data.sfxVolume = Mathf.Clamp01(value);
+        Save();
+    }
 }

@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     Vector2 move;
 
     bool onGround=false;
+    private bool hasJumped = false;
 
     void Awake()
     {
@@ -27,6 +28,9 @@ public class PlayerController : MonoBehaviour
     {
         if (onGround) rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         onGround = false;
+        hasJumped = true;
+        animator.SetBool("IsJump", true);
+        MusicManager.Instance.PlayJump();
     }
 
     public void OnFire() { 
@@ -46,6 +50,10 @@ public class PlayerController : MonoBehaviour
         if (other.gameObject.CompareTag("Ground")){
             animator.SetBool("IsJump", false);
             onGround = true;
+            if (hasJumped) {
+                MusicManager.Instance.PlayLand();
+                hasJumped = false;
+            }   
         }
     }
 }

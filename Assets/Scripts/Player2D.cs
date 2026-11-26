@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.SceneManagement; 
 using TMPro;
 using UnityEngine.UI;
@@ -10,7 +11,6 @@ public class Player2D : MonoBehaviour
     public BossStats bossStats;
     public TextMeshProUGUI coinText;
     public GameObject winPanel;
-    public AudioClip audioClip;
     public Animator animator;
     public Animator portalAnimator;
     public GameObject portal;
@@ -19,13 +19,13 @@ public class Player2D : MonoBehaviour
     private bool onGround;
     private int coins;
     private int coinsTotal;
-    private AudioSource audioSource;
     private SpriteRenderer sr;
     private float speed;
     private float jumpForce;
     private bool coinsConfigured;
     private StarTimer starTimer;
     private bool levelSaved;
+    private bool isDying = false;
 
 
 
@@ -42,7 +42,6 @@ public class Player2D : MonoBehaviour
         {
             coinText.text = "Coins: " + coins + " / " + coinsTotal;
         }
-        audioSource = GetComponent<AudioSource>();
         speed = playerStats.speed;
         jumpForce = playerStats.jumpForce;
         starTimer = GetComponent<StarTimer>();
@@ -54,9 +53,7 @@ public class Player2D : MonoBehaviour
         {
             Destroy(other.gameObject);
             coins++;
-            if(audioSource != null && audioClip != null){
-                audioSource.PlayOneShot(audioClip);
-            }
+            MusicManager.Instance.PlayPickup();
             if (coinText != null)
             {
                 coinText.text = "Coins: " + coins + " / " + coinsTotal;
@@ -80,6 +77,7 @@ public class Player2D : MonoBehaviour
             if (coins >= coinsTotal && !levelSaved)
             {
                 levelSaved = true;
+                MusicManager.Instance.PlayWin();
 
                 LevelData level = LevelLoader.CurrentLevel;
 
@@ -170,7 +168,10 @@ public class Player2D : MonoBehaviour
     {
         if (transform.position.y < playerStats.fallPoint)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            if (!isDying)
+            {
+                StartCoroutine(DieAndRestart());
+            }
         }
     }
 
@@ -185,5 +186,13 @@ public class Player2D : MonoBehaviour
         {
             coinText.text = "Coins: 0 / " + coinsTotal;
         }
+    }
+
+    private IEnumerator DieAndRestart()
+    {
+        isDying = true;
+        MusicManager.Instance.PlayLose();
+        yield return new WaitForSecondsRealtime(0.8f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

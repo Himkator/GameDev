@@ -29,7 +29,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Level6.unity
     guid: 2722526068c98394aa15bfa105ef204d
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Level7.unity
     guid: 82d903df29b010348ac63e068d390e79
   - enabled: 1

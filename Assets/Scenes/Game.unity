@@ -3378,6 +3378,7 @@ GameObject:
   - component: {fileID: 1521486434}
   - component: {fileID: 1521486436}
   - component: {fileID: 1521486437}
+  - component: {fileID: 1521486438}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -3401,7 +3402,6 @@ MonoBehaviour:
   bossStats: {fileID: 11400000, guid: 606e11a8db5e8b846a2e06d1eaa20937, type: 2}
   coinText: {fileID: 1206095076}
   winPanel: {fileID: 1705811294}
-  audioClip: {fileID: 8300000, guid: 9bb1e87beb32f6d4ea7556aedd089a80, type: 3}
   animator: {fileID: 1521486431}
   portalAnimator: {fileID: 690061485}
   portal: {fileID: 690061481}
@@ -3531,13 +3531,13 @@ AudioSource:
   m_GameObject: {fileID: 1521486423}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 962481867643640190, guid: 9617f2606ca8d4b4f8682ee2bba49ef9, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 4f2e3d992822a2e49ab87f403684a2d9, type: 3}
+  m_Resource: {fileID: 8300000, guid: 21e0543ff6899dd4996961b1629078f6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -3685,8 +3685,6 @@ MonoBehaviour:
   - {fileID: 1800482661}
   - {fileID: 1173507366}
   - {fileID: 1225011609}
-  damageSound: {fileID: 8300000, guid: e1f1cae0557a1c94eaff7a42bb496de9, type: 3}
-  healSound: {fileID: 8300000, guid: 792afa088a14a2943afb53602395d896, type: 3}
 --- !u!114 &1521486434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3763,7 +3761,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerStats: {fileID: 11400000, guid: b14eacc401cafc7419edc48a1fa12909, type: 2}
   bulletPrefab: {fileID: 4067068315416902029, guid: d31c95c0b7af32944b39468df8557bce, type: 3}
-  shootSound: {fileID: 8300000, guid: c7d057a52c0bcbc4e8cef7ea0ebe3305, type: 3}
+--- !u!114 &1521486438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521486423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d0dc44508b20e6458ff2f7723925dbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jump: {fileID: 8300000, guid: 8f0abb99a28812f41a73ef71dc5ce066, type: 3}
+  land: {fileID: 8300000, guid: 28dd12c17c6c66149a6ace3c8693f2f4, type: 3}
+  hit: {fileID: 8300000, guid: e1f1cae0557a1c94eaff7a42bb496de9, type: 3}
+  heal: {fileID: 8300000, guid: 792afa088a14a2943afb53602395d896, type: 3}
+  pickup: {fileID: 8300000, guid: 9bb1e87beb32f6d4ea7556aedd089a80, type: 3}
+  death: {fileID: 8300000, guid: 2afbdb409fc74de449572b97247dfc4e, type: 3}
+  win: {fileID: 8300000, guid: ef09dda995e038c489386ba5d21b6611, type: 3}
+  source: {fileID: 0}
 --- !u!1 &1562577670
 GameObject:
   m_ObjectHideFlags: 0
@@ -4471,6 +4488,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1937233497}
   m_CullTransparentMesh: 1
+--- !u!1 &1967636821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1967636823}
+  - component: {fileID: 1967636822}
+  m_Layer: 0
+  m_Name: SceneMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1967636822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1967636821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fda2f155794fea4796bf9083d55b9c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  musicType: 1
+--- !u!4 &1967636823
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1967636821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 493.79828, y: 188.268, z: -0.050653405}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2104367926
 GameObject:
   m_ObjectHideFlags: 0
@@ -4699,3 +4761,4 @@ SceneRoots:
   - {fileID: 1733057373}
   - {fileID: 1562577672}
   - {fileID: 836789394}
+  - {fileID: 1967636823}

@@ -7,17 +7,14 @@ public class Health : MonoBehaviour
 {
     public PlayerStats playerStats;
     public Image[] hearts;
-    public AudioClip damageSound;
-    public AudioClip healSound;
-    private AudioSource audioSource;
     private int hp;
     private int maxHp;
+    private bool isDying = false;
 
 
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
-        audioSource = GetComponent<AudioSource>();
         hp = playerStats.hp;
         maxHp = playerStats.maxHp;
     }
@@ -48,19 +45,15 @@ public class Health : MonoBehaviour
         hp -= dmg;
         UpdateHearts();
         StartCoroutine(Invincibility());
-        if(audioSource != null && damageSound != null){
-            audioSource.PlayOneShot(damageSound);
-        }
-        if (hp <= 0) GameOver();
+        MusicManager.Instance.PlayHit();
+        if (hp <= 0 && !isDying) StartCoroutine(DieAndRestart());
     }
 
     public void Heal(int amount) { 
         if (hp >= maxHp) return;
         hp += amount; 
         UpdateHearts();
-        if(audioSource != null && healSound != null){
-            audioSource.PlayOneShot(healSound);
-        }
+        MusicManager.Instance.PlayHeal();
     }
 
     void UpdateHearts()
@@ -74,5 +67,13 @@ public class Health : MonoBehaviour
     void GameOver()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    private IEnumerator DieAndRestart()
+    {
+        isDying = true;
+        MusicManager.Instance.PlayLose();
+        yield return new WaitForSecondsRealtime(0.8f);
+        GameOver();
     }
 }
