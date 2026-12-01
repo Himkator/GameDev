@@ -17,6 +17,7 @@ public class Health : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         hp = playerStats.hp;
         maxHp = playerStats.maxHp;
+        flash = GetComponent<HitFlash>();
     }
 
     void Start()
@@ -26,6 +27,7 @@ public class Health : MonoBehaviour
 
     bool invincible;
     SpriteRenderer sr;
+    HitFlash flash;
 
     IEnumerator Invincibility()
     {
@@ -42,6 +44,7 @@ public class Health : MonoBehaviour
     public void TakeDamage(int dmg)
     {
         if (invincible) return;
+        JuiceManager.PlayerHurt(transform.position + Vector3.up * 0.5f, flash);
         hp -= dmg;
         UpdateHearts();
         StartCoroutine(Invincibility());

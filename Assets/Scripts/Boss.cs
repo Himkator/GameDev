@@ -12,8 +12,11 @@ public class Boss : MonoBehaviour
     private int maxHp;
     private int hp;
 
+    HitFlash flash;
+
     void Start()
     {
+        flash = GetComponentInChildren<HitFlash>();
         maxHp = bossStats.maxHp;
         hp = maxHp;
         bar.SetValue(1f);
@@ -24,6 +27,7 @@ public class Boss : MonoBehaviour
     {
         if (other.CompareTag("Bullet"))
         {
+            JuiceManager.EnemyHit(other.transform.position, flash);
             TakeDamage(playerStats.gunDamage);
             Destroy(other.gameObject);
         }
@@ -39,6 +43,7 @@ public class Boss : MonoBehaviour
 
     void Die()
     {
+        JuiceManager.EnemyDefeated(transform.position + Vector3.up * 0.5f, flash, 0.6f);
         portal.SetActive(true);
         animator.SetBool("isDead", true);
         portalAnimator.SetTrigger("OpenPortal");

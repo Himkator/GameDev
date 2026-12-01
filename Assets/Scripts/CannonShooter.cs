@@ -99,6 +99,7 @@ public class CannonShooter : MonoBehaviour
     {
         CannonBall ball = Instantiate(ballPrefab, MuzzlePos, Quaternion.identity);
         ball.Init(Facing, shotSpeed, damage, obstacleMask);
+        JuiceManager.Muzzle(MuzzlePos);
     }
 
     void UpdateLaser()

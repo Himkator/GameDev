@@ -91,7 +91,10 @@ public class BullCharger : MonoBehaviour
 
                 bool wallAhead = Physics2D.Raycast(EyePos, Vector2.right * dashDir, wallCheck, obstacleMask).collider != null;
                 bool tooFar = Mathf.Abs(transform.position.x - dashStartX) >= maxDashDistance;
-                if (wallAhead || tooFar) SetState(State.Stunned);
+                if (wallAhead || tooFar) {
+                    if (wallAhead) JuiceManager.Slam(transform.position + new Vector3(dashDir * 0.9f, 0.1f, 0f));
+                    SetState(State.Stunned);
+                }
                 break;
 
             case State.Stunned: 

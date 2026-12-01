@@ -40,6 +40,7 @@ public class SlimePatroller : MonoBehaviour
     int wp;
     int facing = 1; 
     float minX, maxX;
+    HitFlash flash;
 
     Vector2 EyePos => eye ? (Vector2)eye.transform.position : (Vector2)transform.position + Vector2.up * 0.4f;
     Vector2 PlayerPoint => (Vector2)player.transform.position + Vector2.up * 0.5f;
@@ -69,6 +70,7 @@ public class SlimePatroller : MonoBehaviour
         hitRadius = slimeStats.hitRadius;
         damage = slimeStats.damage;
         health = slimeStats.health;
+        flash = GetComponentInChildren<HitFlash>();
     }
 
     void Start() => SetState(State.Patrol);
@@ -140,15 +142,17 @@ public class SlimePatroller : MonoBehaviour
     {
         if (other.CompareTag("Bullet"))
         {
-            TakeDamage(1);
+            TakeDamage(1, other.transform.position);
             Destroy(other.gameObject);
         }
     }
 
-    void TakeDamage(int dmg)
+    void TakeDamage(int dmg, Vector3 hitPoint)
     {
         health -= dmg;
+        if (health > 0) JuiceManager.EnemyHit(hitPoint, flash);
         if (health <= 0) {
+            JuiceManager.EnemyDefeated(hitPoint, flash, 0.9f);
             anim.SetTrigger("Die");
             GetComponent<Collider2D>().enabled = false;
             Destroy(gameObject, 1f);

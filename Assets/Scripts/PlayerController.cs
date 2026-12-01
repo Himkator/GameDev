@@ -51,6 +51,7 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("IsJump", false);
             onGround = true;
             if (hasJumped) {
+                JuiceManager.Land(other.GetContact(0).point);
                 MusicManager.Instance.PlayLand();
                 hasJumped = false;
             }   

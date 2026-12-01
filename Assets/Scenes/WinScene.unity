@@ -1074,6 +1074,8 @@ MonoBehaviour:
   prefabs:
   - {fileID: -5561908534179557061, guid: fe85cb32a333bc84fb4f6b7860c3baa3, type: 3}
   spawnInterval: 0.1
+  warningTime: 1
+  lineWidth: 0.3
 --- !u!4 &523206610
 Transform:
   m_ObjectHideFlags: 0
@@ -2758,17 +2760,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 023085f1ed86fd84e8330ef1f7198fe1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 7
-  jumpForce: 12
+  playerStats: {fileID: 11400000, guid: b14eacc401cafc7419edc48a1fa12909, type: 2}
+  bossStats: {fileID: 11400000, guid: 606e11a8db5e8b846a2e06d1eaa20937, type: 2}
   coinText: {fileID: 0}
   winPanel: {fileID: 0}
-  audioClip: {fileID: 8300000, guid: 9bb1e87beb32f6d4ea7556aedd089a80, type: 3}
-  health: 3
   animator: {fileID: 1521486431}
   portalAnimator: {fileID: 0}
   portal: {fileID: 0}
   settingsPanel: {fileID: 0}
-  AllCoinCollected: 0
 --- !u!61 &1521486425
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2894,7 +2893,7 @@ AudioSource:
   m_GameObject: {fileID: 1521486423}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -401708597266188566, guid: 9617f2606ca8d4b4f8682ee2bba49ef9, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -3043,14 +3042,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8d18e5b427eb2a4c85b271e02f30f31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hp: 3
-  maxHp: 3
+  playerStats: {fileID: 11400000, guid: b14eacc401cafc7419edc48a1fa12909, type: 2}
   hearts:
   - {fileID: 1836231817}
   - {fileID: 996711958}
   - {fileID: 1407528635}
-  damageSound: {fileID: 8300000, guid: e1f1cae0557a1c94eaff7a42bb496de9, type: 3}
-  healSound: {fileID: 8300000, guid: 792afa088a14a2943afb53602395d896, type: 3}
 --- !u!114 &1521486434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3063,8 +3059,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcd391ec6cc9b1a4db4d2252d9c0c0e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 7
-  jumpForce: 12
+  playerStats: {fileID: 11400000, guid: b14eacc401cafc7419edc48a1fa12909, type: 2}
 --- !u!114 &1521486435
 MonoBehaviour:
   m_ObjectHideFlags: 0

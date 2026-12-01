@@ -51,6 +51,7 @@ public class Player2D : MonoBehaviour
     {
         if (other.CompareTag("Coin"))
         {
+            JuiceManager.Pickup(other.transform.position);
             Destroy(other.gameObject);
             coins++;
             MusicManager.Instance.PlayPickup();
@@ -88,7 +89,7 @@ public class Player2D : MonoBehaviour
                     earnedStars,
                     starTimer.ElapsedTime
                 );  
-
+                JuiceManager.Win(portal != null ? portal.transform.position : transform.position);
                 winPanel.SetActive(true);
             }
             else
@@ -149,6 +150,7 @@ public class Player2D : MonoBehaviour
     public void clickSettings()
     {
         settingsPanel.SetActive(true);
+        JuiceManager.CancelHitStop();
         Time.timeScale = 0f;
     }
 
