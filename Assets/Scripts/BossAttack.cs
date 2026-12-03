@@ -11,8 +11,12 @@ public class BossAttack : MonoBehaviour
     void Start()
     {
         distance = bossStats.distance;
+        float warn = Mathf.Min(0.5f, bossStats.shootInterval * 0.5f);
+        InvokeRepeating(nameof(Warn), 1f - warn, bossStats.shootInterval);
         InvokeRepeating(nameof(Shoot), 1f, bossStats.shootInterval);
     }
+
+    void Warn() => MusicManager.Instance?.PlayEnemyWindup();
 
     void Shoot()
     {

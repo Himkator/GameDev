@@ -93,6 +93,7 @@ public class CannonShooter : MonoBehaviour
         timer = 0f;
         if (laser) laser.SetActive(next == State.Aim);
         if (anim) anim.SetTrigger(next.ToString());
+        if (next == State.Aim) MusicManager.Instance?.PlayEnemyWindup();
     }
 
     void Shoot()
@@ -100,6 +101,7 @@ public class CannonShooter : MonoBehaviour
         CannonBall ball = Instantiate(ballPrefab, MuzzlePos, Quaternion.identity);
         ball.Init(Facing, shotSpeed, damage, obstacleMask);
         JuiceManager.Muzzle(MuzzlePos);
+        MusicManager.Instance?.PlayEnemyFire();
     }
 
     void UpdateLaser()

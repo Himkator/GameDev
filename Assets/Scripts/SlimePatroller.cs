@@ -127,6 +127,7 @@ public class SlimePatroller : MonoBehaviour
         timer = 0f;
         if (next == State.Chase) unseenTime = 0f;
         if (anim) anim.SetTrigger(next.ToString());
+        if (next == State.Windup) MusicManager.Instance?.PlayEnemyWindup();
     }
 
     void Strike()
@@ -155,6 +156,7 @@ public class SlimePatroller : MonoBehaviour
             JuiceManager.EnemyDefeated(hitPoint, flash, 0.9f);
             anim.SetTrigger("Die");
             GetComponent<Collider2D>().enabled = false;
+            MusicManager.Instance?.PlayEnemyDeath();
             Destroy(gameObject, 1f);
         }
 

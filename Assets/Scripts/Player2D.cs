@@ -151,12 +151,14 @@ public class Player2D : MonoBehaviour
     {
         settingsPanel.SetActive(true);
         JuiceManager.CancelHitStop();
+        MusicManager.Instance?.SetPaused(true);
         Time.timeScale = 0f;
     }
 
     public void closeSettings()
     {
         settingsPanel.SetActive(false);
+        MusicManager.Instance?.SetPaused(false);
         Time.timeScale = 1f;
     }
 

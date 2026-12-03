@@ -21,6 +21,6 @@ public class Shooter : MonoBehaviour
         nextShot = Time.time + cooldown;
         Quaternion rot = sr.flipX ? Quaternion.Euler(0, 0, 180) : Quaternion.identity;
         Instantiate(bulletPrefab, transform.position, rot);
-        MusicManager.Instance.PlayHit();
+        MusicManager.Instance?.PlayShoot();
     }
 }

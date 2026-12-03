@@ -44,7 +44,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -401708597266188566, guid: 9617f2606ca8d4b4f8682ee2bba49ef9, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -173,7 +173,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -401708597266188566, guid: 9617f2606ca8d4b4f8682ee2bba49ef9, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -445,10 +445,14 @@ MonoBehaviour:
   jump: {fileID: 8300000, guid: 8f0abb99a28812f41a73ef71dc5ce066, type: 3}
   land: {fileID: 8300000, guid: 28dd12c17c6c66149a6ace3c8693f2f4, type: 3}
   hit: {fileID: 8300000, guid: e1f1cae0557a1c94eaff7a42bb496de9, type: 3}
-  heal: {fileID: 0}
+  heal: {fileID: 8300000, guid: 792afa088a14a2943afb53602395d896, type: 3}
   coin: {fileID: 8300000, guid: 9bb1e87beb32f6d4ea7556aedd089a80, type: 3}
-  enemyWindup: {fileID: 8300000, guid: 5735d295f1c22134787301f122db95b6, type: 3}
-  enemyFire: {fileID: 8300000, guid: e1f1cae0557a1c94eaff7a42bb496de9, type: 3}
+  enemyWindup: {fileID: 8300000, guid: a31b57a6837b20a42968551d96813321, type: 3}
+  enemyFire: {fileID: 8300000, guid: a867203083b4ca442b3155c9b3ace2d3, type: 3}
   click: {fileID: 8300000, guid: 57e634966a703b0459079f2a439c4008, type: 3}
   death: {fileID: 8300000, guid: 2afbdb409fc74de449572b97247dfc4e, type: 3}
   win: {fileID: 8300000, guid: ef09dda995e038c489386ba5d21b6611, type: 3}
+  bossMusic: {fileID: 8300000, guid: 21e0543ff6899dd4996961b1629078f6, type: 3}
+  enemyWindupHeavy: {fileID: 8300000, guid: 6246f1b86cd2eb84d9e87cf36bfe283f, type: 3}
+  enemyDeath: {fileID: 8300000, guid: 54878d1f1627641498fbb1ef75201e57, type: 3}
+  gunShot: {fileID: 8300000, guid: c7d057a52c0bcbc4e8cef7ea0ebe3305, type: 3}

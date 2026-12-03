@@ -31,12 +31,26 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private AudioClip click;
     [SerializeField] private AudioClip death;
     [SerializeField] private AudioClip win;
+    [SerializeField] private AudioClip bossMusic;
+    [SerializeField] private AudioClip enemyWindupHeavy; 
+    [SerializeField] private AudioClip enemyDeath;
+    [SerializeField] private AudioClip gunShot; 
 
     private AudioSource activeMusic;
     private Coroutine crossfadeRoutine;
 
     private void Awake()
     {
+        foreach (AudioSource s in new[] { musicA, musicB, sfxSource })
+        {
+            if (s == null) continue;
+            s.playOnAwake = false;
+            s.spatialBlend = 0f;
+        }
+
+        if (musicA != null) musicA.loop = true;
+        if (musicB != null) musicB.loop = true;
+
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -125,6 +139,15 @@ public class MusicManager : MonoBehaviour
         snapshot.TransitionTo(transitionSeconds);
     }
 
+    public void PlayBossMusic() => PlayMusic(bossMusic != null ? bossMusic : gameMusic);
+
+    public float MusicVolume => SaveManager.Instance != null && SaveManager.Instance.Data != null
+                              ? SaveManager.Instance.Data.musicVolume : 1f;
+
+    public float SfxVolume =>
+        SaveManager.Instance != null && SaveManager.Instance.Data != null
+            ? SaveManager.Instance.Data.sfxVolume : 1f;
+
     public void PlayMenuMusic() => PlayMusic(menuMusic);
     public void PlayGameMusic() => PlayMusic(gameMusic);
 
@@ -196,7 +219,7 @@ public class MusicManager : MonoBehaviour
         crossfadeRoutine = null;
     }
 
-    private void PlayEffect(AudioClip clip, float volume = 1f)
+    private void PlayEffect(AudioClip clip, float volume = 1f, bool varyPitch = true)
     {
         if (clip == null)
         {
@@ -210,7 +233,7 @@ public class MusicManager : MonoBehaviour
             return;
         }
 
-        sfxSource.pitch = Random.Range(0.92f, 1.08f);
+        sfxSource.pitch = varyPitch ? Random.Range(0.92f, 1.08f) : 1f;
         sfxSource.PlayOneShot(clip, volume);
     }
 
@@ -219,10 +242,12 @@ public class MusicManager : MonoBehaviour
     public void PlayHit() => PlayEffect(hit);
     public void PlayHeal() => PlayEffect(heal);
     public void PlayPickup() => PlayEffect(coin);
-    public void PlayEnemyWindup() => PlayEffect(enemyWindup);
+    public void PlayEnemyWindup(bool heavy = false) => PlayEffect(heavy && enemyWindupHeavy != null ? enemyWindupHeavy : enemyWindup, 1f, false);
     public void PlayEnemyFire() => PlayEffect(enemyFire);
     public void PlayDeath() => PlayEffect(death);
-    public void PlayClick() => PlayEffect(click);
+    public void PlayClick() => PlayEffect(click, 1f, false);
+    public void PlayShoot() => PlayEffect(gunShot != null ? gunShot : hit, 0.7f);
+    public void PlayEnemyDeath() => PlayEffect(enemyDeath != null ? enemyDeath : death, enemyDeath != null ? 1f : 0.6f);
     public void PlayLose() => PlayEffect(death);
     public void PlayWin() => PlayEffect(win);
 }

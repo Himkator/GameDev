@@ -120,13 +120,11 @@ public class BullCharger : MonoBehaviour
         {
             Face(player.transform.position.x - transform.position.x);
             dashDir = facing;
+            MusicManager.Instance?.PlayEnemyWindup(true);
         }
         if (next == State.Dash) { dashStartX = transform.position.x; hasHit = false; }
 
-        if (anim)
-        {
-            anim.SetTrigger(next.ToString());
-        }
+        if (anim) { anim.SetTrigger(next.ToString()); }
     }
 
     void Face(float dx)
