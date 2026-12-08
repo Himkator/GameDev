@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine.SceneManagement; 
 using TMPro;
 using UnityEngine.UI;
@@ -26,6 +27,11 @@ public class Player2D : MonoBehaviour
     private StarTimer starTimer;
     private bool levelSaved;
     private bool isDying = false;
+    private Vector3 lastSafePosition;
+    private readonly List<Vector3> safeSpots = new List<Vector3>();
+    private float groundedUntil;
+    private float nextSpotTime;
+    private float fallX;
 
 
 
@@ -38,13 +44,21 @@ public class Player2D : MonoBehaviour
             coinsTotal = GameObject.FindGameObjectsWithTag("Coin").Length;
         }
 
-        if (coinText != null)
-        {
-            coinText.text = "Coins: " + coins + " / " + coinsTotal;
-        }
+        UpdateCoinText();
+
         speed = playerStats.speed;
         jumpForce = playerStats.jumpForce;
         starTimer = GetComponent<StarTimer>();
+        lastSafePosition = transform.position;
+    }
+
+    void OnEnable()  { Loc.Changed += UpdateCoinText; }
+    void OnDisable() { Loc.Changed -= UpdateCoinText; }
+
+    void UpdateCoinText()
+    {
+        if (coinText != null)
+            coinText.text = Loc.Get("lbl_coins") + ": " + coins + " / " + coinsTotal;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -55,10 +69,7 @@ public class Player2D : MonoBehaviour
             Destroy(other.gameObject);
             coins++;
             MusicManager.Instance.PlayPickup();
-            if (coinText != null)
-            {
-                coinText.text = "Coins: " + coins + " / " + coinsTotal;
-            }
+            UpdateCoinText();
             Debug.Log("Coins: " + coins + " / " + coinsTotal);
 
             if (coins >= coinsTotal){
@@ -138,7 +149,7 @@ public class Player2D : MonoBehaviour
 
         Debug.Log("Loading Level " + (nextIndex + 1));
 
-        SceneManager.LoadScene("Game");
+        AdsManager.ShowInterstitialThen(() => SceneManager.LoadScene("Game"));
     }
 
 
@@ -176,6 +187,11 @@ public class Player2D : MonoBehaviour
             {
                 StartCoroutine(DieAndRestart());
             }
+        } else if (!isDying && Time.time < groundedUntil && Time.time >= nextSpotTime)
+        {
+            nextSpotTime = Time.time + 0.25f;
+            safeSpots.Add(transform.position);
+            if (safeSpots.Count > 16) safeSpots.RemoveAt(0);
         }
     }
 
@@ -195,8 +211,42 @@ public class Player2D : MonoBehaviour
     private IEnumerator DieAndRestart()
     {
         isDying = true;
+        fallX = transform.position.x;
         MusicManager.Instance.PlayLose();
         yield return new WaitForSecondsRealtime(0.8f);
+        if (!DeathScreen.Show(ReviveFromFall))
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    void ReviveFromFall()
+    {
+        Vector3 target = lastSafePosition;
+        for (int i = safeSpots.Count - 1; i >= 0; i--)
+        {
+            if (Mathf.Abs(safeSpots[i].x - fallX) >= 3f)
+            {
+                target = safeSpots[i];
+                break;
+            }
+        }
+
+        Debug.Log("Revive after fall at " + target);
+        transform.position = target + Vector3.up * 0.3f;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        isDying = false;
+        GetComponent<Health>().Revive();
+    }
+
+    void OnCollisionStay2D(Collision2D c)
+    {
+        if (!c.gameObject.CompareTag("Ground")) return;
+        for (int i = 0; i < c.contactCount; i++)
+        {
+            if (c.GetContact(i).normal.y > 0.7f)
+            {
+                groundedUntil = Time.time + 0.1f;
+                return;
+            }
+        }
     }
 }

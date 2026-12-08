@@ -82,7 +82,7 @@ public class JuiceManager : MonoBehaviour
     {
         if (!prefab) return;
         p.z = 0f; 
-        Instantiate(prefab, p, Quaternion.identity);
+        PrefabPools.PlayFx(prefab.gameObject, p);
     }
 
     void Shake(float t, float s)  { if (shake) shake.Shake(t, s); }

@@ -98,7 +98,7 @@ public class CannonShooter : MonoBehaviour
 
     void Shoot()
     {
-        CannonBall ball = Instantiate(ballPrefab, MuzzlePos, Quaternion.identity);
+        CannonBall ball = PrefabPools.Get(ballPrefab.gameObject, MuzzlePos, Quaternion.identity).GetComponent<CannonBall>();
         ball.Init(Facing, shotSpeed, damage, obstacleMask);
         JuiceManager.Muzzle(MuzzlePos);
         MusicManager.Instance?.PlayEnemyFire();

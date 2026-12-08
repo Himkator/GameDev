@@ -11,4 +11,6 @@ public class PlayerStats : ScriptableObject
     public int gunDamage = 1;
     public float cooldown = 0.3f;
     public float fallPoint = 180f;
+    public float bulletSpeed = 12f;
+    public float bulletLifetime = 3f;
 }

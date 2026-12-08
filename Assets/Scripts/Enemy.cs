@@ -16,7 +16,7 @@ public class Enemy : MonoBehaviour
             animator.SetBool("IsDead", true);
             gameObject.GetComponent<Collider2D>().enabled = false;
             gameObject.GetComponent<MovingPlatform>().isActive = false;
-            Destroy(other.gameObject);
+            PrefabPools.Release(gameObject);
             Destroy(gameObject, 1.5f);
         }
     }

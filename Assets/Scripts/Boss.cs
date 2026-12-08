@@ -29,7 +29,7 @@ public class Boss : MonoBehaviour
         {
             JuiceManager.EnemyHit(other.transform.position, flash);
             TakeDamage(playerStats.gunDamage);
-            Destroy(other.gameObject);
+            PrefabPools.Release(other.gameObject);
         }
     }
 
