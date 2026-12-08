@@ -2,10 +2,24 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    void Start()
-    {
-        GetComponent<Rigidbody2D>().linearVelocity = transform.right * 12f;
-        Destroy(gameObject, 3f);  
-    }  
+    [SerializeField] private PlayerStats playerStats;
+    private float Speed = 12f;
+    private float Life = 3f;
 
+    Rigidbody2D rb;
+    float timer;
+
+    void Awake() { rb = GetComponent<Rigidbody2D>(); }
+
+    void OnEnable()
+    {
+        timer = Life;
+        rb.linearVelocity = transform.right * Speed;
+    }
+
+    void Update()
+    {
+        timer -= Time.deltaTime;
+        if (timer <= 0f) PrefabPools.Release(gameObject);
+    }
 }

@@ -28,6 +28,7 @@ public class Health : MonoBehaviour
     bool invincible;
     SpriteRenderer sr;
     HitFlash flash;
+    Coroutine blink;
 
     IEnumerator Invincibility()
     {
@@ -47,7 +48,8 @@ public class Health : MonoBehaviour
         JuiceManager.PlayerHurt(transform.position + Vector3.up * 0.5f, flash);
         hp -= dmg;
         UpdateHearts();
-        StartCoroutine(Invincibility());
+        if (blink != null) StopCoroutine(blink);
+        blink = StartCoroutine(Invincibility());
         MusicManager.Instance.PlayHit();
         if (hp <= 0 && !isDying) StartCoroutine(DieAndRestart());
     }
@@ -77,6 +79,16 @@ public class Health : MonoBehaviour
         isDying = true;
         MusicManager.Instance.PlayLose();
         yield return new WaitForSecondsRealtime(0.8f);
-        GameOver();
+        if (!DeathScreen.Show(Revive)) GameOver();
+    }
+
+    public void Revive()
+    {
+        hp = Mathf.Max(hp, 1);
+        isDying = false;
+        UpdateHearts();
+        MusicManager.Instance?.PlayHeal();
+        if (blink != null) StopCoroutine(blink);
+        blink = StartCoroutine(Invincibility());
     }
 }

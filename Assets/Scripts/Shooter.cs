@@ -20,7 +20,7 @@ public class Shooter : MonoBehaviour
         if (Time.time < nextShot) return;
         nextShot = Time.time + cooldown;
         Quaternion rot = sr.flipX ? Quaternion.Euler(0, 0, 180) : Quaternion.identity;
-        Instantiate(bulletPrefab, transform.position, rot);
+        PrefabPools.Get(bulletPrefab, transform.position, rot);
         MusicManager.Instance?.PlayShoot();
     }
 }

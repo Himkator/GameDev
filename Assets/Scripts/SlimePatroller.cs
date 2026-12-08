@@ -144,7 +144,7 @@ public class SlimePatroller : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             TakeDamage(1, other.transform.position);
-            Destroy(other.gameObject);
+            PrefabPools.Release(other.gameObject);
         }
     }
 
