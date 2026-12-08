@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   viewRange: 5
   fov: 360
-  sightInterval: 0.1
+  sightInterval: 0.3
   windup: 0.7
   dashSpeed: 7.5
   maxDashDistance: 7
   wallCheck: 0.9
   stun: 1
-  hitRadius: 0.8
+  hitRadius: 0.55
   damage: 1
   returnSpeed: 1.6

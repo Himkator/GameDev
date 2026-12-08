@@ -13,11 +13,21 @@ public class LevelSelectButton : MonoBehaviour
     [SerializeField] private Button button;
     [SerializeField] private TextMeshProUGUI starsText;
     [SerializeField] private GameObject lockIcon;
+    [SerializeField] private Image[] starImages;
+    [SerializeField] private Color starOn = new Color(1f, 0.8f, 0.24f, 1f); 
+    [SerializeField] private Color starOff = new Color(0.27f, 0.27f, 0.39f, 0.67f);
 
     private void Start()
     {
         if (button == null)
             button = GetComponent<Button>();
+
+        if (starImages == null || starImages.Length == 0)
+        {
+            Transform stars = transform.Find("Stars");
+            if (stars != null)
+                starImages = stars.GetComponentsInChildren<Image>(true);
+        }
 
         button.onClick.AddListener(PlayLevel);
 
@@ -47,6 +57,16 @@ public class LevelSelectButton : MonoBehaviour
 
         if (starsText != null)
             starsText.text = stars + " / 3 ★";
+        
+        if (starImages != null)
+        {
+            for (int i = 0; i < starImages.Length; i++)
+            {
+                if (starImages[i] == null) continue;
+                starImages[i].enabled = unlocked;
+                starImages[i].color = i < stars ? starOn : starOff;
+            }
+        }
     }
 
     public void PlayLevel()

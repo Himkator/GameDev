@@ -5358,7 +5358,7 @@ GameObject:
   - component: {fileID: 1521486437}
   - component: {fileID: 1521486438}
   - component: {fileID: 1521486439}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
