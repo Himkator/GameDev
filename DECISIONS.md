@@ -24,3 +24,5 @@
 2026-12-07 When I fall and watch ad, I get reward but still die, fixed it, added last save point
 2026-12-08 Added banner to main menu and privacy link instead of in settings
 2026-12-08 Pool never released bullets. Release on hit and after 3 s
+2026-12-09 Agent created table with all localization
+2026-12-09 Created posibility to change language

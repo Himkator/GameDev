@@ -59,7 +59,7 @@ public class StarTimer : MonoBehaviour
 
         if (t < threeStarGoal)
         {
-            timerText.text = "Time: " +
+            timerText.text = Loc.Get("lbl_time") + ": " +
                 Mathf.Round(t) + " / " + threeStarGoal;
         }
         else if (t < twoStarGoal)
@@ -67,7 +67,7 @@ public class StarTimer : MonoBehaviour
             if (stars != null && stars.Length >= 3 && stars[2] != null)
                 stars[2].color = Color.gray;
 
-            timerText.text = "Time: " +
+            timerText.text = Loc.Get("lbl_time") + ": " +
                 Mathf.Round(t) + " / " + twoStarGoal;
         }
         else
@@ -81,7 +81,7 @@ public class StarTimer : MonoBehaviour
                     stars[1].color = Color.gray;
             }
 
-            timerText.text = "Time: " + Mathf.Round(t);
+            timerText.text = Loc.Get("lbl_time") + ": " + Mathf.Round(t);
         }
     }
 
